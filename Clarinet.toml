@@ -1,13 +1,28 @@
 [project]
 name = "Smart-Contract-Managed-Access-to-Genomic-Data-for-Research"
-description = ""
+description = "A blockchain-based access control system for genomic data research"
 authors = []
 telemetry = false
 cache_dir = "./.cache"
 
-# [contracts.counter]
-# path = "contracts/counter.clar"
-# epoch = "latest"
+# Core contracts for genomic data access control system
+# Deployment order: access-control-manager -> audit-logger -> consent-manager -> data-registry
+
+[contracts.access-control-manager]
+path = "contracts/access-control-manager.clar"
+epoch = "3.0"
+
+[contracts.audit-logger]
+path = "contracts/audit-logger.clar"
+epoch = "3.0"
+
+[contracts.consent-manager]
+path = "contracts/consent-manager.clar"
+epoch = "3.0"
+
+[contracts.data-registry]
+path = "contracts/data-registry.clar"
+epoch = "3.0"
 
 [repl.analysis]
 passes = ["check_checker"]
